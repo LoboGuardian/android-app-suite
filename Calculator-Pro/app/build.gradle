@@ -1,14 +1,21 @@
-apply plugin: 'android'
+apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 21
-    buildToolsVersion "21.0.0"
+    namespace "com.numix.calculator_pro"
+    compileSdkVersion 34
 
     defaultConfig {
         applicationId "com.numix.calculator_pro"
+        minSdkVersion 24
+        targetSdkVersion 34
 
         testApplicationId "com.numix.calculator_pro_pro.pro.tests"
         testInstrumentationRunner "android.test.InstrumentationTestRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 
     lintOptions {
@@ -20,18 +27,21 @@ android {
 
     buildTypes {
         release {
-            runProguard false
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
         }
     }
 }
 
 dependencies {
-    compile 'com.android.support:support-v4:18.0.0'
-    compile files('libs/achartengine.jar')
-    compile files('libs/ejml-0.21.jar')
-    compile files('libs/arity-2.1.6.jar')
-    compile files('libs/slider.jar')
-    compile files('libs/acra-4.5.0-sources.jar')
-    compile files('libs/acra-4.5.0-javadoc.jar')
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.viewpager:viewpager:1.0.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.slidingpanelayout:slidingpanelayout:1.2.0'
+    implementation files('libs/achartengine.jar')
+    implementation files('libs/ejml-0.21.jar')
+    implementation files('libs/arity-2.1.6.jar')
+    implementation files('libs/slider.jar')
+    implementation files('libs/acra-4.5.0-sources.jar')
+    implementation files('libs/acra-4.5.0-javadoc.jar')
 }

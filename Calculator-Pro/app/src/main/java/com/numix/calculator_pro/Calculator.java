@@ -41,7 +41,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.animation.AccelerateInterpolator;
 import android.widget.AdapterView;
-import android.support.v4.widget.SlidingPaneLayout;
+import androidx.slidingpanelayout.widget.SlidingPaneLayout;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.BaseAdapter;
 import android.widget.ListView;
@@ -239,13 +239,11 @@ public class Calculator extends Activity implements Logic.Listener, OnClickListe
 
     @Override
     public void onClick(View v) {
-        switch(v.getId()) {
-        case R.id.overflow_menu:
+        if (v.getId() == R.id.overflow_menu) {
             PopupMenu menu = constructPopupMenu();
             if(menu != null) {
                 menu.show();
             }
-            break;
         }
     }
 
@@ -346,54 +344,39 @@ public class Calculator extends Activity implements Logic.Listener, OnClickListe
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch(item.getItemId()) {
-
-        case R.id.basic:
+        if (item.getItemId() == R.id.basic) {
             if(!getBasicVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.BASIC.getOrder());
                 else if(mLargePager != null) mLargePager.setCurrentItem(LargePanel.BASIC.getOrder());
             }
-            break;
-
-        case R.id.advanced:
+        } else if (item.getItemId() == R.id.advanced) {
             if(!getAdvancedVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.ADVANCED.getOrder());
                 else if(mSmallPager != null) mSmallPager.setCurrentItem(SmallPanel.ADVANCED.getOrder());
             }
-            break;
-
-        case R.id.function:
+        } else if (item.getItemId() == R.id.function) {
             if(!getFunctionVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.FUNCTION.getOrder());
                 else if(mSmallPager != null) mSmallPager.setCurrentItem(SmallPanel.FUNCTION.getOrder());
             }
-            break;
-
-        case R.id.graph:
+        } else if (item.getItemId() == R.id.graph) {
             if(!getGraphVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.GRAPH.getOrder());
                 else if(mLargePager != null) mLargePager.setCurrentItem(LargePanel.GRAPH.getOrder());
             }
-            break;
-
-        case R.id.matrix:
+        } else if (item.getItemId() == R.id.matrix) {
             if(!getMatrixVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.MATRIX.getOrder());
                 else if(mLargePager != null) mLargePager.setCurrentItem(LargePanel.MATRIX.getOrder());
             }
-            break;
-
-        case R.id.hex:
+        } else if (item.getItemId() == R.id.hex) {
             if(!getHexVisibility()) {
                 if(mPager != null) mPager.setCurrentItem(Panel.HEX.getOrder());
                 else if(mSmallPager != null) mSmallPager.setCurrentItem(SmallPanel.HEX.getOrder());
             }
-            break;
-
-        case R.id.settings:
+        } else if (item.getItemId() == R.id.settings) {
             startActivity(new Intent(this, Preferences.class));
             finish();
-            break;
         }
         return super.onOptionsItemSelected(item);
     }

@@ -19,7 +19,7 @@ package com.numix.calculator_pro;
 import java.util.List;
 
 import android.content.Context;
-import android.support.v4.view.ViewPager;
+import androidx.viewpager.widget.ViewPager;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
@@ -76,86 +76,59 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
         View v;
         EditText active;
         int id = view.getId();
-        switch(id) {
-        case R.id.del:
+        if (id == R.id.del) {
             mHandler.onDelete();
-            break;
-
-        case R.id.clear:
+        } else if (id == R.id.clear) {
             mHandler.onClear();
-            break;
-
-        case R.id.equal:
+        } else if (id == R.id.equal) {
             if(mHandler.getText().contains(mX) || mHandler.getText().contains(mY)) {
                 if(!mHandler.getText().contains("=")) {
                     mHandler.insert("=");
                     returnToBasic();
                 }
-                break;
+            } else {
+                mHandler.onEnter();
             }
-            mHandler.onEnter();
-            break;
-
-        case R.id.hex:
+        } else if (id == R.id.hex) {
             mHandler.setText(mHandler.mBaseModule.setMode(Mode.HEXADECIMAL));
             view.setSelected(true);
             ((View) view.getParent()).findViewById(R.id.bin).setSelected(false);
             ((View) view.getParent()).findViewById(R.id.dec).setSelected(false);
             applyAllBannedResources(mHandler.mBaseModule, Mode.HEXADECIMAL);
-            break;
-
-        case R.id.bin:
+        } else if (id == R.id.bin) {
             mHandler.setText(mHandler.mBaseModule.setMode(Mode.BINARY));
             view.setSelected(true);
             ((View) view.getParent()).findViewById(R.id.hex).setSelected(false);
             ((View) view.getParent()).findViewById(R.id.dec).setSelected(false);
             applyAllBannedResources(mHandler.mBaseModule, Mode.BINARY);
-            break;
-
-        case R.id.dec:
+        } else if (id == R.id.dec) {
             mHandler.setText(mHandler.mBaseModule.setMode(Mode.DECIMAL));
             view.setSelected(true);
             ((View) view.getParent()).findViewById(R.id.bin).setSelected(false);
             ((View) view.getParent()).findViewById(R.id.hex).setSelected(false);
             applyAllBannedResources(mHandler.mBaseModule, Mode.DECIMAL);
-            break;
-
-        case R.id.matrix:
+        } else if (id == R.id.matrix) {
             mHandler.insert(MatrixView.getPattern(mContext));
             returnToBasic();
-            break;
-
-        case R.id.matrix_inverse:
+        } else if (id == R.id.matrix_inverse) {
             mHandler.insert(MatrixInverseView.PATTERN);
             returnToBasic();
-            break;
-
-        case R.id.matrix_transpose:
+        } else if (id == R.id.matrix_transpose) {
             mHandler.insert(MatrixTransposeView.PATTERN);
             returnToBasic();
-            break;
-
-        case R.id.plus_row:
+        } else if (id == R.id.plus_row) {
             v = mHandler.mDisplay.getActiveEditText();
             if(v instanceof MatrixEditText) ((MatrixEditText) v).getMatrixView().addRow();
-            break;
-
-        case R.id.minus_row:
+        } else if (id == R.id.minus_row) {
             v = mHandler.mDisplay.getActiveEditText();
             if(v instanceof MatrixEditText) ((MatrixEditText) v).getMatrixView().removeRow();
-            break;
-
-        case R.id.plus_col:
+        } else if (id == R.id.plus_col) {
             v = mHandler.mDisplay.getActiveEditText();
             if(v instanceof MatrixEditText) ((MatrixEditText) v).getMatrixView().addColumn();
-            break;
-
-        case R.id.minus_col:
+        } else if (id == R.id.minus_col) {
             v = mHandler.mDisplay.getActiveEditText();
             if(v instanceof MatrixEditText) ((MatrixEditText) v).getMatrixView().removeColumn();
-            break;
-
-        case R.id.next:
+        } else if (id == R.id.next) {
             if(mHandler.getText().equals(mErrorString)) mHandler.setText("");
             active = mHandler.mDisplay.getActiveEditText();
             if(active.getSelectionStart() == active.getText().length()) {
@@ -167,31 +140,29 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
             else {
                 active.setSelection(active.getSelectionStart() + 1);
             }
-            break;
+        } else if (id == R.id.parentheses) {
+            // +/-, changes the sign of the current number. Might be useful later
+            // (but removed for now)
+            // case R.id.sign:
+            // if(mHandler.getText().equals(mErrorString)) mHandler.setText("");
+            // active = mHandler.mDisplay.getActiveEditText();
+            // int selection = active.getSelectionStart();
+            // if(active.getText().toString().matches(Logic.NUMBER)) {
+            // if(active.getText().toString().startsWith(String.valueOf(Logic.MINUS)))
+            // {
+            // active.setText(active.getText().toString().substring(1));
+            // selection--;
+            // }
+            // else {
+            // active.setText(Logic.MINUS + active.getText().toString());
+            // selection++;
+            // }
+            // if(selection > active.length()) selection--;
+            // if(selection < 0) selection = 0;
+            // active.setSelection(selection);
+            // }
+            // break;
 
-        // +/-, changes the sign of the current number. Might be useful later
-        // (but removed for now)
-        // case R.id.sign:
-        // if(mHandler.getText().equals(mErrorString)) mHandler.setText("");
-        // active = mHandler.mDisplay.getActiveEditText();
-        // int selection = active.getSelectionStart();
-        // if(active.getText().toString().matches(Logic.NUMBER)) {
-        // if(active.getText().toString().startsWith(String.valueOf(Logic.MINUS)))
-        // {
-        // active.setText(active.getText().toString().substring(1));
-        // selection--;
-        // }
-        // else {
-        // active.setText(Logic.MINUS + active.getText().toString());
-        // selection++;
-        // }
-        // if(selection > active.length()) selection--;
-        // if(selection < 0) selection = 0;
-        // active.setSelection(selection);
-        // }
-        // break;
-
-        case R.id.parentheses:
             if(mHandler.getText().equals(mErrorString)) mHandler.setText("");
             if(mHandler.getText().contains("=")) {
                 String[] equation = mHandler.getText().split("=");
@@ -206,9 +177,7 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
                 mHandler.setText("(" + mHandler.getText() + ")");
             }
             returnToBasic();
-            break;
-
-        case R.id.mod:
+        } else if (id == R.id.mod) {
             if(mHandler.getText().equals(mErrorString)) mHandler.setText("");
             if(mHandler.getText().contains("=")) {
                 String[] equation = mHandler.getText().split("=");
@@ -228,13 +197,9 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
                 }
             }
             returnToBasic();
-            break;
-
-        case R.id.easter:
+        } else if (id == R.id.easter) {
             Toast.makeText(mContext, R.string.easter_egg, Toast.LENGTH_SHORT).show();
-            break;
-
-        default:
+        } else {
             if(view instanceof Button) {
                 String text = ((Button) view).getText().toString();
                 if(text.equals(mDX) || text.equals(mDY)) {
@@ -291,12 +256,10 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
 
     @Override
     public boolean onLongClick(View view) {
-        switch(view.getId()) {
-        case R.id.del:
+        if (view.getId() == R.id.del) {
             mHandler.onClear();
             return true;
-
-        case R.id.next:
+        } else if (view.getId() == R.id.next) {
             // Handle back
             EditText active = mHandler.mDisplay.getActiveEditText();
             if(active.getSelectionStart() == 0) {
@@ -362,19 +325,12 @@ public class EventListener implements View.OnKeyListener, View.OnClickListener, 
          */
 
         if(action == KeyEvent.ACTION_UP) {
-            switch(keyCode) {
-            case KeyEvent.KEYCODE_ENTER:
-            case KeyEvent.KEYCODE_DPAD_CENTER:
+            if (keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_DPAD_CENTER) {
                 mHandler.onEnter();
-                break;
-
-            case KeyEvent.KEYCODE_DPAD_UP:
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
                 mHandler.onUp();
-                break;
-
-            case KeyEvent.KEYCODE_DPAD_DOWN:
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
                 mHandler.onDown();
-                break;
             }
         }
         return true;
